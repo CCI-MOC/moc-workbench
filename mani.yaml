@@ -1,0 +1,179 @@
+# Set to true for 'mani refresh' to add the git repositories that are cloned
+# here, as 'mani init --auto-discovery' does.
+auto_discovery: false
+
+sources:
+  - source: github/cci-moc
+    limit: 1000
+    protocol: ssh
+    tags_from: [archived, fork, visibility, topics]
+    exclude:
+      archived: true
+      forks: false
+
+projects:
+  ops-docs:
+    url: https://github.com/CCI-MOC/ops-docs.git
+    desc: Operational documentation for the Mass Open Cloud
+    tags:
+      - public
+      - docs
+
+  ansible-switches:
+    url: https://github.com/CCI-MOC/ansible-switches.git
+    desc: Ansible site for MOC/OCT switches
+    tags:
+      - public
+      - ansible
+      - network
+
+  moc-dns:
+    url: https://github.com/CCI-MOC/moc-dns.git
+    desc: DNS configuration for the Mass Open Cloud
+    tags:
+      - public
+      - dns
+      - aws
+
+  moc-infra-config:
+    url: https://github.com/CCI-MOC/moc-infra-config.git
+    desc: ArgoCD applications for the MOC-managed moc-infra OpenShift cluster
+    tags:
+      - public
+      - cluster
+
+  moc-aws:
+    url: https://github.com/CCI-MOC/moc-aws.git
+    desc: OpenTofu management of AWS resources for the Mass Open Cloud
+    tags:
+      - public
+      - aws
+      - tofu
+
+  MOC-issues:
+    url: https://github.com/CCI-MOC/MOC-issues.git
+    path: moc-issues
+    desc: Track ongoing work related to the MOC environment
+    tags:
+      - public
+      - issues
+      - nocode
+
+  oac-infra:
+    url: https://github.com/CCI-MOC/oac-infra.git
+    desc: Infrastructure configuration for the open accelerator project
+    tags:
+      - public
+      - ansible
+      - metal
+
+  pure-cosi:
+    url: https://github.com/CCI-MOC/pure-cosi.git
+    desc: COSI driver for everpure flashblade
+    tags:
+      - public
+      - storage
+
+  oac-apps:
+    url: https://github.com/CCI-MOC/oac-apps.git
+    desc: Cluster configuration for the Open Accelerator environment
+    tags:
+      - public
+      - helm
+      - cluster
+
+  moc-services-config:
+    url: https://github.com/CCI-MOC/moc-services-config.git
+    desc: Management of moc-services EKS cluster
+    tags:
+      - public
+      - cluster
+      - kustomize
+
+  moc-keycloak:
+    url: https://github.com/CCI-MOC/moc-keycloak.git
+    desc: Keycloak configuration for sso.massopen.cloud
+    tags:
+      - public
+      - identity
+      - tofu
+
+  oac-user-docs:
+    url: https://github.com/CCI-MOC/oac-user-docs.git
+    desc: Open Accelerator user documentation
+    tags:
+      - public
+      - docs
+
+  moc-github:
+    url: https://github.com/CCI-MOC/moc-github.git
+    desc: OpenTofu configuration for managing CCI-MOC github organization
+    tags:
+      - public
+      - tofu
+      - github
+
+  ansible-stateful-switches:
+    url: https://github.com/CCI-MOC/ansible-stateful-switches.git
+    desc: Stateful switches collection for ansible
+    tags:
+      - public
+      - network
+      - ansible
+
+  everpure-moc:
+    url: git@github.com:CCI-MOC/everpure-moc.git
+    desc: Repo housing instructions and manifests for deploying and managing Pure storage resources in the MOC
+    tags:
+      - public
+      - storage
+
+tasks:
+  fork:
+    desc: Fork a repository
+    cmd: |
+      gh repo fork --remote
+      git remote update
+      [ -f .pre-commit-config.yaml ] && pre-commit install
+
+  list-prs:
+    desc: List pull requests
+    spec:
+      output: table
+      parallel: true
+      omit_empty_rows: true
+      ignore_errors: true
+    cmd: |
+      gh pr list
+
+  view-pr:
+    desc: View a specific pull request in your browser
+    cmd: |
+      gh pr view -w ${pr}
+
+  needs-review:
+    desc: List all pull requests on which you are a reviewer
+    target:
+      all: true
+    spec:
+      output: table
+      parallel: true
+      omit_empty_rows: true
+      ignore_errors: true
+    cmd: |
+      gh pr list --search "review-requested:@me"
+
+  status:
+    desc: Show git status
+    spec:
+      output: table
+      parallel: true
+      omit_empty_rows: true
+      ignore_errors: true
+    cmd: |
+      git status -uno
+
+  pull:
+    desc: Update local repository with remote changes
+    cmd: |
+      git pull --ff-only
