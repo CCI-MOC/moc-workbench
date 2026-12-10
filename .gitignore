@@ -15,3 +15,5 @@ moc-dns
 ansible-switches
 ops-docs
 # mani #
+
+node_modules/
