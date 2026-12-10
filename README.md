@@ -2,11 +2,31 @@
 
 This is a meta-repository for the Mass Open Cloud that helps set up common tooling and curated set of repositories on which we are currently working. Tool versions are pinned to specific versions so that we're all using the same thing. This repository makes use of:
 
-- [mise] to install a common set of tools
+- [mise] (*/miz/*)to install a common set of tools
 - [mani] to clone a list of repositories
 
 [mise]: https://github.com/jdx/mise
 [mani]: https://github.com/alajmo/mani
+
+## Why?
+
+This project was created with the following goals:
+
+1. Make it easier to onboard new collaborators.
+
+    Our work happens across a number of repositories, and requires a variety of tools. By providing a pre-configured set of tooling and pre-cloned repositories we can reduce the friction involved in having to discover everything from scratch.
+
+2. Ensure consistency between contributors.
+
+    Different versions of tools support different features, and language syntax and supported features changes as new releases happen. By ensuring that we are all working with the same version of our tools, we reduce the frustration of "it worked on my machine; I don't know why it doesn't work for you".
+
+3. Document tribal knowledge.
+
+    This provides clear documentation of the tools and repositories we rely on.
+
+4. Provide cross-repository tooling.
+
+    A meta-repository like this provides us with opportunities for creating cross-repository tooling (such as the `mani run needs-review` command documented below).
 
 ## Setup
 
