@@ -133,6 +133,7 @@ tasks:
     desc: Fork a repository
     cmd: |
       gh repo fork --remote
+      gh repo set-default upstream
       git remote update
       [ -f .pre-commit-config.yaml ] && pre-commit install
 
