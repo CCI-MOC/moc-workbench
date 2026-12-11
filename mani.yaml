@@ -27,14 +27,6 @@ projects:
       - ansible
       - network
 
-  moc-dns:
-    url: https://github.com/CCI-MOC/moc-dns.git
-    desc: DNS configuration for the Mass Open Cloud
-    tags:
-      - public
-      - dns
-      - aws
-
   moc-infra-config:
     url: https://github.com/CCI-MOC/moc-infra-config.git
     desc: ArgoCD applications for the MOC-managed moc-infra OpenShift cluster
