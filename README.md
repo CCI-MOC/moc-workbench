@@ -83,6 +83,16 @@ This runs `git pull` to update the repository and then re-runs the setup script 
 
 ## Other Useful commands
 
+These commands can be run from any subdirectory of `moc-workbench`.
+
+### List review requests
+
+List all pull requests on which you have been listed as a reviewer across all `moc-workbench` repositories:
+
+```sh
+mani run needs-review
+```
+
 ### List pull requests
 
 List pull requests in one or more repositories. To list pull requests in all repositories:
@@ -97,20 +107,24 @@ To list pull requests in specific repositories:
 mani run list-prs -p moc-github -p moc-keycloak
 ```
 
+To list pull requests in the repository that corresponds to your current working directory:
+
+```sh
+mani run list-prs -k
+```
+
 ### View a pull request
 
-Open a pull request in your browser.
+Open a pull request from a specific repository in your browser:
 
 ```sh
 mani run view-pr -p oac-apps pr=386
 ```
 
-### List review requests
-
-List all pull requests on which you have been listed as a reviewer:
+Open a pull request from your current repository in your browser:
 
 ```sh
-mani run needs-review
+manu run view-pr -k pr=363
 ```
 
 ## Repository maintenance
